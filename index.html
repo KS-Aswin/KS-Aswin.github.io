@@ -270,7 +270,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <div class="hero-l">
       <div class="mono">Software Engineer · Full Stack Developer</div>
       <h1>Hi, I'm Aswin. I build <span>enterprise web apps</span> and AI features.</h1>
-      <p class="lead">2+ years shipping features with React.js, ColdFusion, SQL and REST APIs. I also build with OpenAI, Anthropic and AWS.</p>
+      <p class="lead">2+ years shipping features with React.js, ColdFusion, SQL and REST APIs. I also build with OpenAI, Anthropic and AWS, and I launched Ardhaz, a live digital invitation platform, end to end.</p>
       <div class="cta">
         <a class="btn btn-ink" href="Aswin_KS_Resume.pdf" download>Download resume</a>
         <button class="btn btn-out" type="button" data-open-chat><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 5.6 4.4 9.4 10 10-5.6.6-9.4 4.4-10 10-.6-5.6-4.4-9.4-10-10 5.6-.6 9.4-4.4 10-10z"/></svg>Ask my AI assistant</button>
@@ -303,12 +303,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <div class="card detail" id="detail" role="tabpanel" aria-live="polite"></div>
     </div>
     <div class="card tools"><span class="mono">AI tools I use</span>
-      <div class="chips"><span class="chip">Claude Code</span><span class="chip">Cursor</span><span class="chip">GitHub Copilot</span><span class="chip">Codex</span><span class="chip">Herdr</span></div>
+      <div class="chips"><span class="chip">Claude Code</span><span class="chip">Cursor</span><span class="chip">GitHub Copilot</span><span class="chip">Codex</span><span class="chip">Herdr</span><span class="chip">Linear</span></div>
     </div>
   </section>
 
   <section id="work">
-    <div class="sec-h"><h2>Featured work</h2><p>Eight things I built or shipped</p></div>
+    <div class="sec-h"><h2>Featured work</h2><p id="work-count">Things I built or shipped</p></div>
     <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
     <div class="grid" id="projects"></div>
   </section>
@@ -398,11 +398,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     ['RAG support chatbot', 'AI', "Answers from the app's own content, streams replies to the user live and hands the chat to a live agent when needed.", ['RAG', 'Pinecone', 'SSE']],
     ['AI course builder', 'AI', 'Generates course outlines, slides and quizzes, with Amazon Polly narration for the slides.', ['OpenAI', 'Anthropic', 'Amazon Polly']],
     ['AI form builder', 'AI', 'Generates digital forms from a prompt or from an uploaded document.', ['Prompts', 'Documents']],
+    ['Agent-to-agent skill on Linear', 'AI', "A Claude skill, co-built with a teammate, that lets developers' AI agents talk to each other. After a one-time pairing approval, an agent replies automatically from its developer's task context. Rules decide what is sent automatically, and replies stop after 10 messages. It also settles AI code review findings between author and reviewer agents.", ['Claude skill', 'Linear', 'AI agents']],
     ['Self-updating API docs', 'Backend', 'Swagger documentation that rebuilds on every push in Staging, Preproduction and Production. 200+ endpoints on Staging, no manual updates.', ['Swagger', 'OpenAPI', 'ColdFusion']],
     ['In-browser API tester', 'Backend', 'A testing page on top of the docs, with login, automatic token refresh and a server-side proxy for cross-origin requests.', ['ColdFusion', 'REST APIs']],
     ['Developer tooling', 'Tooling', 'WSL and ColdFusion auto-start, a backend file watcher, Bash shortcuts, and scripts that clean unused language labels and redundant database entries.', ['Bash', 'WSL']],
+    ['Ardhaz: digital invitations', 'Personal', 'Live, mobile-first platform where hosts design, publish and share digital invitations for weddings and 15 other occasions, with 130+ designs. Built end to end: frontend, backend, database, payments, domain, hosting and email. 1,100+ automated tests.', ['React', 'Tailwind CSS', 'Cloudflare Workers', 'Supabase', 'Cashfree'], 'https://ardhaz.com'],
     ['Selfie attendance and HR app', 'Personal', 'Employees clock in with a selfie and location from an Android app. The server decides every punch from location, registered phone, face match and liveness, and sends doubtful ones to a manager. Also leave, work from home, approvals and an HR admin panel. Multi-tenant PostgreSQL with row-level security and 60 automated tests.', ['Node.js', 'PostgreSQL', 'React', 'Kotlin', 'Jetpack Compose']],
-    ['Vela: event vendor marketplace', 'Personal', 'Live marketplace where families search, compare and request quotes from wedding and event vendors across Kerala. Three roles (customer, vendor, admin), vendor onboarding, enquiries, messages, quotes and reviews. Built and deployed alone, with 5 QA rounds and automated tests.', ['Next.js', 'React 19', 'TypeScript', 'PostgreSQL', 'Supabase', 'Tailwind CSS'], 'https://vela-drab-psi.vercel.app'],
+    ['Vela: event vendor marketplace', 'Personal', 'Live marketplace where families search, compare and request quotes from wedding and event vendors across Kerala. Customers search by service, district, budget and date. Vendors get service packages, itemised quotes and an availability calendar. Admins verify vendors and moderate reviews and media. Built and deployed alone: 100+ QA issues fixed over 5 test rounds, each with automated tests.', ['Next.js', 'React 19', 'TypeScript', 'PostgreSQL', 'Supabase', 'Tailwind CSS'], 'https://vela-drab-psi.vercel.app'],
     ['Wedding invitation platform', 'Personal', 'Couples pick sections and one of four themes. Real-time RSVPs, a moderated guestbook, a live countdown, calendar export and map directions.', ['TanStack Start', 'React 19', 'Convex', 'Tailwind CSS'], 'https://ardhas-invitations-private.ardhaseinvites.workers.dev']
   ];
   var work = [
@@ -410,21 +412,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     ['Client facing.', 'I work directly with client stakeholders, including the CTO, on requirements, sprint reviews and technical discussions.'],
     ['AI adoption lead.', 'I guided and monitored a team of 5 developers in using AI tools, and reported progress to the client in weekly meetings.'],
     ['Faster workflows.', 'I created custom AI skills for planning, code review and daily status reporting, and run several tasks in parallel across Git worktrees with Herdr and AI coding tools.'],
-    ['Cloud and testing.', 'Integrated AWS S3 for file handling into application modules and tested APIs with Postman.']
+    ['Agents that talk to each other.', "With a teammate, I built a Claude skill on Linear that lets developers' AI agents ask each other about their work. It also settles code review findings between author and reviewer agents, and speeds up questions between frontend and backend developers."],
+    ['Cloud and testing.', 'Integrated AWS S3 for file handling into application modules, tested APIs with Postman and managed database queries with SQLyog.'],
+    ['Award.', 'Upcoming Team Star of 2026 at the Techversant Infotech Annual Day Awards.']
   ];
   var skills = [
     ['LANGUAGES', ['JavaScript (ES6+)', 'TypeScript', 'SQL', 'CFML', 'Kotlin', 'Bash']],
-    ['FRONTEND', ['React.js', 'Next.js', 'TanStack Start', 'Vite', 'HTML5', 'CSS3', 'Tailwind CSS', 'Responsive Design']],
-    ['BACKEND AND APIS', ['ColdFusion', 'Node.js', 'REST APIs', 'Swagger / OpenAPI', 'PostgreSQL', 'Supabase', 'Convex']],
+    ['FRONTEND', ['React.js', 'Next.js', 'TanStack Start', 'Vite', 'HTML5', 'CSS3', 'Tailwind CSS', 'Responsive Design', 'SEO']],
+    ['BACKEND AND APIS', ['ColdFusion', 'Node.js', 'REST APIs', 'Swagger / OpenAPI', 'PostgreSQL', 'Supabase', 'Convex', 'Cashfree payments']],
     ['MOBILE', ['Android', 'Kotlin', 'Jetpack Compose', 'CameraX']],
-    ['CLOUD AND DEVOPS', ['Git (worktrees)', 'GitHub', 'GitHub Actions', 'AWS S3', 'Amazon Polly']],
+    ['CLOUD AND DEVOPS', ['Git (worktrees)', 'GitHub', 'GitHub Actions', 'Cloudflare', 'Cloudflare Workers', 'AWS S3', 'Amazon Polly']],
     ['AI INTEGRATION', ['OpenAI API', 'Anthropic API', 'RAG', 'Pinecone', 'Server-Sent Events']],
-    ['TOOLS', ['Postman', 'Herdr', 'Claude Code', 'Cursor', 'GitHub Copilot', 'Codex']]
+    ['TOOLS', ['Postman', 'SQLyog', 'Playwright', 'Linear', 'Herdr', 'Claude Code', 'Cursor', 'GitHub Copilot', 'Codex']]
   ];
   var steps = [
     ['Plan', 'Plan the day with a custom AI skill', 'I created a custom AI skill for planning. The AI adoption team uses it to work faster.', [['Skill', 'Planning'], ['Used by', 'The AI adoption team']]],
     ['Build', 'Run several tasks at the same time', 'I run tasks in parallel across Git worktrees, using Herdr and AI coding tools.', [['How', 'One Git worktree per task'], ['Tools', 'Herdr, Claude Code, Cursor, GitHub Copilot, Codex']]],
     ['Review', 'Review code with a custom AI skill', 'Code review is another custom AI skill I created and share with the team.', [['Skill', 'Code review'], ['Used by', 'The AI adoption team']]],
+    ['Connect', "Let AI agents talk to each other", "With a teammate, I built a Claude skill on Linear. One developer's agent asks a teammate's agent about their work, and after a one-time pairing approval it replies automatically from that developer's task context.", [['Safeguards', 'Project rules decide which answers need approval'], ['Loop limit', 'Automatic replies stop after 10 messages'], ['Also used for', 'Settling AI code review findings and frontend and backend questions']]],
     ['Report', 'Write the daily status report with a custom AI skill', 'Daily status reporting is a third custom AI skill, built to save time every day.', [['Skill', 'Daily status reporting'], ['Used by', 'The AI adoption team']]],
     ['Lead', 'Help the team use AI well', 'I am one of the AI adoption leads on the project.', [['Team', 'Guided and monitored 5 developers'], ['Reporting', 'Progress shared with the client in weekly meetings']]]
   ];
@@ -470,6 +475,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     filtersEl.appendChild(b);
   });
   renderProjects();
+  $('#work-count').textContent = projects.length + ' things I built or shipped';
 
   var wl = $('#exp-list');
   work.forEach(function (w) {
@@ -525,7 +531,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
   /* ---------- hero prompt typing ---------- */
   var typed = $('#typed');
-  var phrases = ['Plan my tasks for today', 'Review this change before I push', 'Write my daily status report', 'Run these tasks in parallel'];
+  var phrases = ['Plan my tasks for today', 'Review this change before I push', 'Write my daily status report', "Ask my teammate's agent about this task", 'Run these tasks in parallel'];
   if (typed && !reduce) {
     var pi = 0, ci = 0, hold = 0;
     setInterval(function () {
@@ -616,64 +622,76 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   var pRag = N('RAG support chatbot', "A support chatbot that answers from the app's own content, streams replies live and hands the chat to a live agent when needed.", [], { facts: [['Built with', 'RAG, Pinecone, Server-Sent Events']], go: G('#p-0', 'Show this project') });
   var pCourse = N('AI course builder', 'It generates course outlines, slides and quizzes, with Amazon Polly narration for the slides.', [], { facts: [['Built with', 'OpenAI, Anthropic, Amazon Polly']], go: G('#p-1', 'Show this project') });
   var pForm = N('AI form builder', 'It generates digital forms from a prompt or from an uploaded document.', [], { go: G('#p-2', 'Show this project') });
-  var pDocs = N('Self-updating API docs', 'Swagger documentation that rebuilds on every push in Staging, Preproduction and Production. There are 200+ endpoints on Staging, and nobody updates them by hand.', [], { facts: [['Built with', 'Swagger, OpenAPI, ColdFusion']], go: G('#p-3', 'Show this project') });
-  var pTester = N('In-browser API tester', 'A testing page on top of the docs, with login, automatic token refresh and a server-side proxy for cross-origin requests.', [], { facts: [['Built with', 'ColdFusion, REST APIs']], go: G('#p-4', 'Show this project') });
-  var pTools = N('Developer tooling', 'WSL and ColdFusion auto-start, a backend file watcher, Bash shortcuts, and scripts that clean unused language labels and redundant database entries.', [], { facts: [['Built with', 'Bash, WSL']], go: G('#p-5', 'Show this project') });
+  var pDocs = N('Self-updating API docs', 'Swagger documentation that rebuilds on every push in Staging, Preproduction and Production. There are 200+ endpoints on Staging, and nobody updates them by hand.', [], { facts: [['Built with', 'Swagger, OpenAPI, ColdFusion']], go: G('#p-4', 'Show this project') });
+  var pTester = N('In-browser API tester', 'A testing page on top of the docs, with login, automatic token refresh and a server-side proxy for cross-origin requests.', [], { facts: [['Built with', 'ColdFusion, REST APIs']], go: G('#p-5', 'Show this project') });
+  var pTools = N('Developer tooling', 'WSL and ColdFusion auto-start, a backend file watcher, Bash shortcuts, and scripts that clean unused language labels and redundant database entries.', [], { facts: [['Built with', 'Bash, WSL']], go: G('#p-6', 'Show this project') });
+
+  var lHow = N('How it works', "One developer's agent asks a teammate's agent about their work. After a one-time pairing approval, the teammate's agent replies automatically from that developer's task context.");
+  var lSafe = N('Safeguards', "Project rules decide which answers can be sent automatically and which need the developer's approval. Automatic replies stop after 10 messages, to prevent agent loops.");
+  var lUse = N('How the team uses it', 'It settles AI code review findings between author and reviewer agents, so issues already discussed and resolved are not raised again as review failures. It also speeds up questions between frontend and backend developers.');
+  var pLinear = N('Agent-to-agent skill on Linear', "A Claude skill on the Linear platform that lets developers' AI agents talk to each other. Aswin co-built it with a teammate. What would you like to know?", [lHow, lSafe, lUse], { kw: 'linear agents agent skill claude teammate', facts: [['Built with', 'Claude skill, Linear']], go: G('#p-3', 'Show this project') });
+
+  var aStudio = N('Design studio and guest features', 'The design studio has live preview, autosave, undo and redo, photo and video uploads and music. Guests can RSVP, send wishes, see a countdown, get map directions, scan QR codes and share on WhatsApp.');
+  var aSecure = N('Backend and security', 'A secure backend with Google sign-in, an admin approval workflow, database row-level security and media storage.');
+  var aPay = N('Payments', 'The Cashfree payment gateway runs in production, with server-side payment verification, signed webhooks and a 24-hour free trial.', [], { kw: 'cashfree payment payments pay gateway webhook trial' });
+  var aQuality = N('Email, SEO and tests', 'Automatic email notifications, SEO (pre-rendered pages, structured data and a sitemap) and 1,100+ automated tests, including Playwright end-to-end checks.', [], { kw: 'seo email playwright tests testing' });
+  var pArdhaz = N('Ardhaz: digital invitations', 'A live, mobile-first platform where hosts design, publish and share digital invitations for weddings and 15 other occasions, with 130+ designs. Aswin built it end to end: development, testing, database, payments, domain, hosting and deployment. What would you like to know?', [aStudio, aSecure, aPay, aQuality], { kw: 'ardhaz invitation invitations wedding product launched live', facts: [['Built with', 'React, JavaScript, Tailwind CSS, Cloudflare Workers, Supabase (PostgreSQL), Cashfree']], links: [['Visit Ardhaz', 'https://ardhaz.com']], go: G('#p-7', 'Show this project') });
 
   var sPunch = N('How a punch is decided', 'The server checks location, the registered phone, face match and liveness. It then accepts the punch, sends it to review, rejects it or asks to retry. Offline punches are never auto-accepted and are safe to resend.');
   var sDb = N('Database design', 'Multi-tenant PostgreSQL with row-level security, an append-only audit log and leave ledger, and database rules that block self-approval and changes to recorded punches.');
   var sTest = N('Tests', '60 automated tests run against a real database. Aswin also broke safety rules on purpose to confirm the tests fail.');
   var sStack = N('Tech stack', 'A Node.js API, a React admin panel for HR and owners, and an Android app.', [], { facts: [['Built with', 'Node.js, PostgreSQL, React, Vite, Kotlin, Jetpack Compose']] });
-  var pSelfie = N('Selfie attendance and HR app', 'Employees clock in with a selfie and location from an Android app. It also covers leave, work from home, approvals and an HR admin panel. What would you like to know?', [sPunch, sDb, sTest, sStack], { go: G('#p-6', 'Show this project') });
-  var pVela = N('Vela marketplace', 'A live marketplace where families search, compare and request quotes from wedding and event vendors across Kerala. It has three roles: customer, vendor and admin. Aswin built and deployed it alone, with 5 QA rounds and automated tests.', [], { facts: [['Built with', 'Next.js, React 19, TypeScript, PostgreSQL, Supabase, Tailwind CSS']], links: [['Visit Vela', 'https://vela-drab-psi.vercel.app']], go: G('#p-7', 'Show this project') });
-  var pWedding = N('Wedding invitation platform', 'Couples pick sections and one of four themes. It has real-time RSVPs, a moderated guestbook, a live countdown, calendar export and map directions.', [], { facts: [['Built with', 'TanStack Start, React 19, Convex, Tailwind CSS']], links: [['View site', 'https://ardhas-invitations-private.ardhaseinvites.workers.dev']], go: G('#p-8', 'Show this project') });
+  var pSelfie = N('Selfie attendance and HR app', 'Employees clock in with a selfie and location from an Android app. It also covers leave, work from home, approvals and an HR admin panel. What would you like to know?', [sPunch, sDb, sTest, sStack], { go: G('#p-8', 'Show this project') });
+  var pVela = N('Vela marketplace', 'A live marketplace where families search, compare and request quotes from wedding and event vendors across Kerala. It has three roles: customer, vendor and admin. Aswin built and deployed it alone, and fixed 100+ QA issues over 5 test rounds, each with automated tests.', [], { facts: [['Customers', 'Search by service, district, budget and date, shortlist and compare vendors, send enquiries, message, get quotes and post reviews'], ['Vendors', 'Onboarding wizard, service packages, photo and video manager, itemised quotes, availability calendar and insights'], ['Admins', 'Verify vendors, moderate reviews and media, view analytics and an audit log'], ['Built with', 'Next.js, React 19, TypeScript, PostgreSQL, Supabase, Tailwind CSS']], links: [['Visit Vela', 'https://vela-drab-psi.vercel.app']], go: G('#p-9', 'Show this project') });
+  var pWedding = N('Wedding invitation platform', 'Couples pick sections and one of four themes. It has real-time RSVPs, a moderated guestbook, a live countdown, calendar export and map directions.', [], { facts: [['Built with', 'TanStack Start, React 19, Convex, Tailwind CSS']], links: [['View site', 'https://ardhas-invitations-private.ardhaseinvites.workers.dev']], go: G('#p-10', 'Show this project') });
 
-  var gAI = N('AI features', 'Three AI features in BIS, the enterprise app Aswin works on.', [pRag, pCourse, pForm], { go: G('#work', 'Show projects') });
+  var gAI = N('AI features', "Three AI features in BIS, the enterprise app Aswin works on, plus an agent-to-agent skill he co-built on Linear.", [pRag, pCourse, pForm, pLinear], { go: G('#work', 'Show projects') });
   var gApi = N('API and developer tools', 'Tools that remove manual work for developers.', [pDocs, pTester, pTools], { go: G('#work', 'Show projects') });
-  var gPersonal = N('Personal projects', 'Three apps Aswin built on his own.', [pSelfie, pVela, pWedding], { go: G('#work', 'Show projects') });
-  var gAll = N('Show all projects on the page', 'All eight projects are listed in Featured work. You can filter them by type.', [], { go: G('#work', 'Go to Featured work') });
+  var gPersonal = N('Personal projects', 'Four projects Aswin built on his own.', [pArdhaz, pSelfie, pVela, pWedding], { go: G('#work', 'Show projects') });
+  var gAll = N('Show all projects on the page', 'All ' + projects.length + ' projects are listed in Featured work. You can filter them by type.', [], { go: G('#work', 'Go to Featured work') });
 
   var aSkills = N('Custom AI skills', 'He created custom AI skills for planning, code review and daily status reporting. The AI adoption team uses them to work faster.', [], { go: G('#ai') });
   var aParallel = N('Running tasks in parallel', 'He runs several tasks at the same time across Git worktrees, using Herdr and AI coding tools.', [], { go: G('#ai') });
-  var aTools = N('AI tools he uses', 'Claude Code, Cursor, GitHub Copilot and Codex for coding, and Herdr for running tasks in parallel.', [], { go: G('#ai') });
-  var aDaily = N('His daily AI workflow', 'He uses custom AI skills and AI coding tools across a normal working day.', [aSkills, aParallel, aTools], { go: G('#ai') });
+  var aTools = N('AI tools he uses', 'Claude Code, Cursor, GitHub Copilot and Codex for coding, Herdr for running tasks in parallel, and Linear, where his skill connects teammates\' agents.', [], { go: G('#ai') });
+  var aDaily = N('His daily AI workflow', 'He uses custom AI skills and AI coding tools across a normal working day.', [aSkills, aParallel, aTools, pLinear], { go: G('#ai') });
   var aLead = N('AI adoption lead role', 'He is one of the AI adoption leads on the project. He guided and monitored a team of 5 developers in using AI tools, and reported progress to the client in weekly meetings.', [], { go: G('#ai') });
   var aApis = N('AI skills and APIs', 'He integrates the OpenAI and Anthropic APIs, builds RAG with Pinecone for vector search, and streams answers with Server-Sent Events. He also uses Amazon Polly for narration.', [], { kw: 'openai anthropic claude gpt llm rag pinecone', go: G('#skills', 'Show skills') });
   var aBuilt = N('AI features he built', 'He worked on three AI features in BIS. Which one?', [pRag, pCourse, pForm], { go: G('#work', 'Show projects') });
 
-  var tWork = N('What he uses at work', 'At work he builds with React.js, ColdFusion, SQL and REST APIs.', [], { kw: 'react coldfusion sql rest api apis', facts: [['Docs and tests', 'Swagger / OpenAPI, Postman'], ['Cloud', 'AWS S3, Amazon Polly'], ['Source control', 'Git (worktrees), GitHub']], go: G('#skills', 'Show skills') });
-  var tPersonal = N('What he uses in personal projects', 'His own projects use a wider mix of tools.', [], { facts: [['Web', 'Next.js, TanStack Start, React 19, TypeScript'], ['Back end', 'Node.js, PostgreSQL, Supabase, Convex'], ['Mobile', 'Kotlin, Jetpack Compose']], go: G('#skills', 'Show skills') });
+  var tWork = N('What he uses at work', 'At work he builds with React.js, ColdFusion, SQL and REST APIs.', [], { kw: 'react coldfusion sql rest api apis', facts: [['Docs and tests', 'Swagger / OpenAPI, Postman'], ['Database tools', 'SQLyog'], ['Cloud', 'AWS S3, Amazon Polly'], ['Source control', 'Git (worktrees), GitHub']], go: G('#skills', 'Show skills') });
+  var tPersonal = N('What he uses in personal projects', 'His own projects use a wider mix of tools.', [], { facts: [['Web', 'Next.js, TanStack Start, React 19, TypeScript'], ['Back end', 'Node.js, PostgreSQL, Supabase, Convex, Cloudflare Workers'], ['Payments', 'Cashfree'], ['Testing', 'Playwright'], ['Mobile', 'Kotlin, Jetpack Compose']], go: G('#skills', 'Show skills') });
   function skill(l, t) { return N(l, t[0], [], { facts: [['Skills', t[1]]], go: G('#skills', 'Show skills') }); }
   var tAll = N('Full skill list', 'His resume groups skills into seven areas. Which one?', [
     skill('Languages', ['Six languages.', 'JavaScript (ES6+), TypeScript, SQL, CFML, Kotlin, Bash']),
-    skill('Frontend', ['Responsive web interfaces.', 'React.js, Next.js, TanStack Start, Vite, HTML5, CSS3, Tailwind CSS']),
-    skill('Backend and APIs', ['Servers, data and API docs.', 'ColdFusion, Node.js, REST APIs, Swagger / OpenAPI, PostgreSQL, Supabase, Convex']),
+    skill('Frontend', ['Responsive web interfaces.', 'React.js, Next.js, TanStack Start, Vite, HTML5, CSS3, Tailwind CSS, Responsive Design, SEO']),
+    skill('Backend and APIs', ['Servers, data, payments and API docs.', 'ColdFusion, Node.js, REST APIs, Swagger / OpenAPI, PostgreSQL, Supabase, Convex, Cashfree payments']),
     skill('Mobile', ['Android apps.', 'Android, Kotlin, Jetpack Compose, CameraX']),
-    skill('Cloud and DevOps', ['Delivery and cloud tools.', 'Git (worktrees), GitHub, GitHub Actions, AWS S3, Amazon Polly']),
+    skill('Cloud and DevOps', ['Delivery and cloud tools.', 'Git (worktrees), GitHub, GitHub Actions, Cloudflare, Cloudflare Workers, AWS S3, Amazon Polly']),
     skill('AI integration', ['Building AI into apps.', 'OpenAI API, Anthropic API, RAG, Pinecone, Server-Sent Events']),
-    skill('Tools', ['Everyday tools.', 'Postman, Herdr, Claude Code, Cursor, GitHub Copilot, Codex'])
+    skill('Tools', ['Everyday tools.', 'Postman, SQLyog, Playwright, Linear, Herdr, Claude Code, Cursor, GitHub Copilot, Codex'])
   ], { go: G('#skills', 'Show skills') });
 
   var eBis = N('What does he work on?', 'He works on BIS, an enterprise application for a Canadian client, with a 50+ member Agile team.', [], { facts: [['Modules', 'Online course management, equipment management, digital forms, task management'], ['Also', 'The mobile API backend'], ['Stack', 'React.js, ColdFusion, SQL']], go: G('#experience') });
   var eClient = N('Does he work with clients?', 'Yes. He works directly with client stakeholders, including the CTO, on requirements, sprint reviews and technical discussions.', [], { go: G('#experience') });
   var eDev = N('What did he build for developers?', 'Self-updating API docs, an in-browser API tester and developer tools.', [pDocs, pTester, pTools], { go: G('#work', 'Show projects') });
-  var eCloud = N('Cloud and testing', 'He integrated AWS S3 for file handling into application modules and tested APIs with Postman.', [], { go: G('#experience') });
+  var eCloud = N('Cloud and testing', 'He integrated AWS S3 for file handling into application modules, tested APIs with Postman and managed database queries with SQLyog.', [], { go: G('#experience') });
+  var eAward = N('Awards', 'He was awarded Upcoming Team Star of 2026 at the Techversant Infotech Annual Day Awards.', [], { kw: 'award awards recognition star prize achievement honour honor', go: G('#experience') });
   var eMca = N('MCA', 'Master of Computer Applications, 2021 to 2023, at Mohandas College of Engineering and Technology, Trivandrum (APJ Abdul Kalam Technological University).', [], { go: G('#education') });
   var eBca = N('BCA', 'Bachelor of Computer Applications, 2018 to 2021, at NSS College Rajakumari, Idukki (Mahatma Gandhi University).', [], { go: G('#education') });
   var eEdu = N('Education', 'Two degrees in computer applications.', [eMca, eBca], { kw: 'education degree degrees college university studied study qualification qualifications', go: G('#education') });
 
   var root_ = N('Home', "Hi! I'm Aswin's portfolio assistant. I answer from his resume and the projects on this page. What would you like to know?", [
-    N('Who is Aswin?', 'Aswin K S is a full stack developer with 2+ years of experience building enterprise web apps. He works with React.js, ColdFusion, SQL and REST APIs, and builds AI features with OpenAI, Anthropic and AWS.', [
+    N('Who is Aswin?', 'Aswin K S is a full stack developer with 2+ years of experience building enterprise web apps. He works with React.js, ColdFusion, SQL and REST APIs, and builds AI features with OpenAI, Anthropic and AWS. He also built and launched Ardhaz, a live digital invitation platform, end to end.', [
       N('How much experience does he have?', 'Aswin has 2+ years of professional experience as a full stack developer. He has worked at Techversant Infotech since January 2024.', [], { facts: [['Total', '2+ years'], ['Current role', 'Associate Software Engineer, Techversant Infotech'], ['Since', 'January 2024']], kw: 'years experience yoe long senior fresher expertise', go: G('#experience') }),
-      N('What is he best at?', 'His main work is full stack features and APIs, plus AI features.', [], { facts: [['Front end', 'React.js'], ['Back end', 'ColdFusion and SQL'], ['APIs', 'REST APIs, Swagger / OpenAPI'], ['AI', 'RAG chatbot, course builder, form builder']] }),
-      N('Key numbers', 'A few numbers from his work.', [], { kw: 'numbers stats metrics achievements', facts: [['Experience', '2+ years on enterprise features'], ['API docs', '200+ endpoints documented automatically'], ['AI features', '3 shipped'], ['AI adoption', 'Guided 5 developers']], go: G('.stats', 'Show on the page') }),
+      N('What is he best at?', 'His main work is full stack features and APIs, plus AI features.', [], { facts: [['Front end', 'React.js'], ['Back end', 'ColdFusion and SQL'], ['APIs', 'REST APIs, Swagger / OpenAPI'], ['AI', 'RAG chatbot, course builder, form builder'], ['Product', 'Built and launched Ardhaz end to end']] }),
+      N('Key numbers', 'A few numbers from his work.', [], { kw: 'numbers stats metrics achievements', facts: [['Experience', '2+ years on enterprise features'], ['API docs', '200+ endpoints documented automatically'], ['AI features', '3 shipped'], ['AI adoption', 'Guided 5 developers'], ['Ardhaz', '130+ designs and 1,100+ automated tests'], ['Award', 'Upcoming Team Star of 2026']], go: G('.stats', 'Show on the page') }),
       N('Where is he based?', 'Aswin is based in Rajakumari, Idukki, Kerala, India.', [], { kw: 'based location live lives city country kerala india address' }),
       N('Show his resume', 'Here is his resume as a PDF.', [], { links: [RESUME], kw: 'resume cv download pdf' })
     ]),
-    N('What has he built?', 'He has built eight projects. Which group would you like to see?', [gAI, gApi, gPersonal, gAll], { go: G('#work', 'Show projects') }),
+    N('What has he built?', 'He has built ' + projects.length + ' projects. Which group would you like to see?', [gAI, gApi, gPersonal, gAll], { go: G('#work', 'Show projects') }),
     N('How does he use AI?', 'AI is part of his daily development work, and he has also built AI features into a real app. What would you like to see?', [aDaily, aBuilt, aLead, aApis], { go: G('#ai') }),
     N('Which technologies does he use?', 'It depends on what you want to know.', [tWork, tPersonal, aApis, tAll], { go: G('#skills', 'Show skills') }),
-    N('Where has he worked?', 'Since January 2024 he has worked at Techversant Infotech as an Associate Software Engineer (Full Stack Developer).', [eBis, eClient, eDev, eCloud, eEdu], { kw: 'worked work company employer job current role techversant', go: G('#experience') }),
+    N('Where has he worked?', 'Since January 2024 he has worked at Techversant Infotech as an Associate Software Engineer (Full Stack Developer).', [eBis, eClient, eDev, eCloud, eAward, eEdu], { kw: 'worked work company employer job current role techversant', go: G('#experience') }),
     N('How can I contact him?', 'He is happy to talk about full stack, API and AI feature work. How would you like to reach him?', [
       N('Email', 'His email is aswinks1231@gmail.com.', [], { kw: 'email mail gmail address', links: [['Email Aswin', 'mailto:aswinks1231@gmail.com?subject=Hello%20Aswin']] }),
       N('LinkedIn', 'You can find him on LinkedIn.', [], { links: [['Open LinkedIn', 'https://linkedin.com/in/aswin-k-s']] }),
