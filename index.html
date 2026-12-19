@@ -395,7 +395,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
   /* ---------- page data (from the current portfolio and resume) ---------- */
   var projects = [
-    ['RAG support chatbot', 'AI', "Answers from the app's own content, streams replies to the user live and hands the chat to a live agent when needed.", ['RAG', 'Pinecone', 'SSE']],
+    ['RAG support chatbot', 'AI', "Answers from the app's own content, streams replies to the user live and hands the chat to a live agent when needed.", ['RAG']],
     ['AI course builder', 'AI', 'Generates course outlines, slides and quizzes, with Amazon Polly narration for the slides.', ['OpenAI', 'Anthropic', 'Amazon Polly']],
     ['AI form builder', 'AI', 'Generates digital forms from a prompt or from an uploaded document.', ['Prompts', 'Documents']],
     ['Agent-to-agent skill on Linear', 'AI', "A Claude skill, co-built with a teammate, that lets developers' AI agents talk to each other. After a one-time pairing approval, an agent replies automatically from its developer's task context. Rules decide what is sent automatically, and replies stop after 10 messages. It also settles AI code review findings between author and reviewer agents.", ['Claude skill', 'Linear', 'AI agents']],
@@ -404,13 +404,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     ['Developer tooling', 'Tooling', 'WSL and ColdFusion auto-start, a backend file watcher, Bash shortcuts, and scripts that clean unused language labels and redundant database entries.', ['Bash', 'WSL']],
     ['Ardhaz: digital invitations', 'Personal', 'Live, mobile-first platform where hosts design, publish and share digital invitations for weddings and 15 other occasions, with 130+ designs. Built end to end: frontend, backend, database, payments, domain, hosting and email. 1,100+ automated tests.', ['React', 'Tailwind CSS', 'Cloudflare Workers', 'Supabase', 'Cashfree'], 'https://ardhaz.com'],
     ['Vela: event vendor marketplace', 'Personal', 'Live marketplace where families search, compare and request quotes from wedding and event vendors across Kerala. Customers search by service, district, budget and date. Vendors get service packages, itemised quotes and an availability calendar. Admins verify vendors and moderate reviews and media. Built and deployed alone: 100+ QA issues fixed over 5 test rounds, each with automated tests.', ['Next.js', 'React 19', 'TypeScript', 'PostgreSQL', 'Supabase', 'Tailwind CSS'], 'https://vela-drab-psi.vercel.app'],
-    ['Wedding invitation platform', 'Personal', 'Couples pick sections and one of four themes. Real-time RSVPs, a moderated guestbook, a live countdown, calendar export and map directions.', ['TanStack Start', 'React 19', 'Convex', 'Tailwind CSS'], 'https://ardhas-invitations-private.ardhaseinvites.workers.dev']
+    ['Wedding invitation platform', 'Personal', 'Couples pick sections and one of four themes. Real-time RSVPs, a moderated guestbook, a live countdown, calendar export and map directions.', ['React 19', 'Tailwind CSS'], 'https://ardhas-invitations-private.ardhaseinvites.workers.dev']
   ];
   var work = [
     ['Full stack across modules.', 'Online course management, equipment management, digital forms, task management and the mobile API backend, using React.js, ColdFusion and SQL.'],
     ['Client facing.', 'I work directly with client stakeholders, including the CTO, on requirements, sprint reviews and technical discussions.'],
     ['AI adoption lead.', 'I guided and monitored a team of 5 developers in using AI tools, and reported progress to the client in weekly meetings.'],
-    ['Faster workflows.', 'I created custom AI skills for planning, code review and daily status reporting, and run several tasks in parallel across Git worktrees with Herdr and AI coding tools.'],
+    ['Faster workflows.', 'I created custom AI skills for planning, code review and daily status reporting, and run several tasks in parallel across Git worktrees with AI coding tools.'],
     ['Agents that talk to each other.', "With a teammate, I built a Claude skill on Linear that lets developers' AI agents ask each other about their work. It also settles code review findings between author and reviewer agents, and speeds up questions between frontend and backend developers."],
     ['Cloud and testing.', 'Integrated AWS S3 for file handling into application modules, tested APIs with Postman and managed database queries with SQLyog.'],
     ['Award.', 'Upcoming Team Star of 2026 at the Techversant Infotech Annual Day Awards.']
@@ -424,7 +424,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   ];
   var steps = [
     ['Plan', 'Plan the day with a custom AI skill', 'I created a custom AI skill for planning. The AI adoption team uses it to work faster.', [['Skill', 'Planning'], ['Used by', 'The AI adoption team']]],
-    ['Build', 'Run several tasks at the same time', 'I run tasks in parallel across Git worktrees, using Herdr and AI coding tools.', [['How', 'One Git worktree per task'], ['Tools', 'Herdr, Claude Code, Cursor, GitHub Copilot, Codex']]],
+    ['Build', 'Run several tasks at the same time', 'I run tasks in parallel across Git worktrees, using AI coding tools.', [['How', 'One Git worktree per task'], ['Tools', 'Claude Code, Cursor, GitHub Copilot']]],
     ['Review', 'Review code with a custom AI skill', 'Code review is another custom AI skill I created and share with the team.', [['Skill', 'Code review'], ['Used by', 'The AI adoption team']]],
     ['Connect', "Let AI agents talk to each other", "With a teammate, I built a Claude skill on Linear. One developer's agent asks a teammate's agent about their work, and after a one-time pairing approval it replies automatically from that developer's task context.", [['Safeguards', 'Project rules decide which answers need approval'], ['Loop limit', 'Automatic replies stop after 10 messages'], ['Also used for', 'Settling AI code review findings and frontend and backend questions']]],
     ['Report', 'Write the daily status report with a custom AI skill', 'Daily status reporting is a third custom AI skill, built to save time every day.', [['Skill', 'Daily status reporting'], ['Used by', 'The AI adoption team']]],
@@ -616,7 +616,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   function G(sel, label) { return { sel: sel, label: label || 'Show on the page' }; }
   var RESUME = ['Open resume', 'Aswin_KS_Resume.pdf'];
 
-  var pRag = N('RAG support chatbot', "A support chatbot that answers from the app's own content, streams replies live and hands the chat to a live agent when needed.", [], { facts: [['Built with', 'RAG, Pinecone, Server-Sent Events']], go: G('#p-0', 'Show this project') });
+  var pRag = N('RAG support chatbot', "A support chatbot that answers from the app's own content, streams replies live and hands the chat to a live agent when needed.", [], { facts: [['Built with', 'RAG']], go: G('#p-0', 'Show this project') });
   var pCourse = N('AI course builder', 'It generates course outlines, slides and quizzes, with Amazon Polly narration for the slides.', [], { facts: [['Built with', 'OpenAI, Anthropic, Amazon Polly']], go: G('#p-1', 'Show this project') });
   var pForm = N('AI form builder', 'It generates digital forms from a prompt or from an uploaded document.', [], { go: G('#p-2', 'Show this project') });
   var pDocs = N('Self-updating API docs', 'Swagger documentation that rebuilds on every push in Staging, Preproduction and Production. There are 200+ endpoints on Staging, and nobody updates them by hand.', [], { facts: [['Built with', 'Swagger, OpenAPI, ColdFusion']], go: G('#p-4', 'Show this project') });
@@ -635,7 +635,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   var pArdhaz = N('Ardhaz: digital invitations', 'A live, mobile-first platform where hosts design, publish and share digital invitations for weddings and 15 other occasions, with 130+ designs. Aswin built it end to end: development, testing, database, payments, domain, hosting and deployment. What would you like to know?', [aStudio, aSecure, aPay, aQuality], { kw: 'ardhaz invitation invitations wedding product launched live', facts: [['Built with', 'React, JavaScript, Tailwind CSS, Cloudflare Workers, Supabase (PostgreSQL), Cashfree']], links: [['Visit Ardhaz', 'https://ardhaz.com']], go: G('#p-7', 'Show this project') });
 
   var pVela = N('Vela marketplace', 'A live marketplace where families search, compare and request quotes from wedding and event vendors across Kerala. It has three roles: customer, vendor and admin. Aswin built and deployed it alone, and fixed 100+ QA issues over 5 test rounds, each with automated tests.', [], { facts: [['Customers', 'Search by service, district, budget and date, shortlist and compare vendors, send enquiries, message, get quotes and post reviews'], ['Vendors', 'Onboarding wizard, service packages, photo and video manager, itemised quotes, availability calendar and insights'], ['Admins', 'Verify vendors, moderate reviews and media, view analytics and an audit log'], ['Built with', 'Next.js, React 19, TypeScript, PostgreSQL, Supabase, Tailwind CSS']], links: [['Visit Vela', 'https://vela-drab-psi.vercel.app']], go: G('#p-8', 'Show this project') });
-  var pWedding = N('Wedding invitation platform', 'Couples pick sections and one of four themes. It has real-time RSVPs, a moderated guestbook, a live countdown, calendar export and map directions.', [], { facts: [['Built with', 'TanStack Start, React 19, Convex, Tailwind CSS']], links: [['View site', 'https://ardhas-invitations-private.ardhaseinvites.workers.dev']], go: G('#p-9', 'Show this project') });
+  var pWedding = N('Wedding invitation platform', 'Couples pick sections and one of four themes. It has real-time RSVPs, a moderated guestbook, a live countdown, calendar export and map directions.', [], { facts: [['Built with', 'React 19, Tailwind CSS']], links: [['View site', 'https://ardhas-invitations-private.ardhaseinvites.workers.dev']], go: G('#p-9', 'Show this project') });
 
   var gAI = N('AI features', "Three AI features in BIS, the enterprise app Aswin works on, plus an agent-to-agent skill he co-built on Linear.", [pRag, pCourse, pForm, pLinear], { go: G('#work', 'Show projects') });
   var gApi = N('API and developer tools', 'Tools that remove manual work for developers.', [pDocs, pTester, pTools], { go: G('#work', 'Show projects') });
@@ -643,7 +643,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   var gAll = N('Show all projects on the page', 'All ' + projects.length + ' projects are listed in Featured work. You can filter them by type.', [], { go: G('#work', 'Go to Featured work') });
 
   var aSkills = N('Custom AI skills', 'He created custom AI skills for planning, code review and daily status reporting. The AI adoption team uses them to work faster.', [], { go: G('#ai') });
-  var aParallel = N('Running tasks in parallel', 'He runs several tasks at the same time across Git worktrees, using Herdr and AI coding tools.', [], { go: G('#ai') });
+  var aParallel = N('Running tasks in parallel', 'He runs several tasks at the same time across Git worktrees, using AI coding tools.', [], { go: G('#ai') });
   var aTools = N('AI tools he uses', "Claude Code, Cursor and GitHub Copilot for coding, and Linear, where his skill connects teammates' agents.", [], { go: G('#ai') });
   var aDaily = N('His daily AI workflow', 'He uses custom AI skills and AI coding tools across a normal working day.', [aSkills, aParallel, aTools, pLinear], { go: G('#ai') });
   var aLead = N('AI adoption lead role', 'He is one of the AI adoption leads on the project. He guided and monitored a team of 5 developers in using AI tools, and reported progress to the client in weekly meetings.', [], { go: G('#ai') });
