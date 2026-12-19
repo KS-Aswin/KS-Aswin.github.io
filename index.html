@@ -303,7 +303,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <div class="card detail" id="detail" role="tabpanel" aria-live="polite"></div>
     </div>
     <div class="card tools"><span class="mono">AI tools I use</span>
-      <div class="chips"><span class="chip">Claude Code</span><span class="chip">Cursor</span><span class="chip">GitHub Copilot</span><span class="chip">Codex</span><span class="chip">Herdr</span><span class="chip">Linear</span></div>
+      <div class="chips"><span class="chip">Claude Code</span><span class="chip">Cursor</span><span class="chip">GitHub Copilot</span><span class="chip">Linear</span></div>
     </div>
   </section>
 
@@ -416,12 +416,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     ['Award.', 'Upcoming Team Star of 2026 at the Techversant Infotech Annual Day Awards.']
   ];
   var skills = [
-    ['LANGUAGES', ['JavaScript (ES6+)', 'TypeScript', 'SQL', 'CFML', 'Bash']],
-    ['FRONTEND', ['React.js', 'Next.js', 'TanStack Start', 'Vite', 'HTML5', 'CSS3', 'Tailwind CSS', 'Responsive Design', 'SEO']],
-    ['BACKEND AND APIS', ['ColdFusion', 'Node.js', 'REST APIs', 'Swagger / OpenAPI', 'PostgreSQL', 'Supabase', 'Convex', 'Cashfree payments']],
-    ['CLOUD AND DEVOPS', ['Git (worktrees)', 'GitHub', 'GitHub Actions', 'Cloudflare', 'Cloudflare Workers', 'AWS S3', 'Amazon Polly']],
-    ['AI INTEGRATION', ['OpenAI API', 'Anthropic API', 'RAG', 'Pinecone', 'Server-Sent Events']],
-    ['TOOLS', ['Postman', 'SQLyog', 'Playwright', 'Linear', 'Herdr', 'Claude Code', 'Cursor', 'GitHub Copilot', 'Codex']]
+    ['LANGUAGES', ['JavaScript (ES6+)', 'TypeScript', 'SQL', 'CFML', 'HTML5', 'CSS3']],
+    ['FRONTEND', ['React.js', 'Next.js', 'Tailwind CSS', 'Responsive Design', 'SEO']],
+    ['BACKEND AND DATABASE', ['ColdFusion', 'REST APIs', 'Swagger / OpenAPI', 'PostgreSQL', 'Supabase']],
+    ['CLOUD AND TOOLS', ['Cloudflare', 'AWS S3', 'Git', 'GitHub', 'GitHub Actions (CI/CD)', 'Postman', 'SQLyog', 'Playwright']],
+    ['AI', ['OpenAI and Anthropic APIs', 'RAG', 'Claude Code', 'Cursor', 'GitHub Copilot', 'Linear']]
   ];
   var steps = [
     ['Plan', 'Plan the day with a custom AI skill', 'I created a custom AI skill for planning. The AI adoption team uses it to work faster.', [['Skill', 'Planning'], ['Used by', 'The AI adoption team']]],
@@ -645,22 +644,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
   var aSkills = N('Custom AI skills', 'He created custom AI skills for planning, code review and daily status reporting. The AI adoption team uses them to work faster.', [], { go: G('#ai') });
   var aParallel = N('Running tasks in parallel', 'He runs several tasks at the same time across Git worktrees, using Herdr and AI coding tools.', [], { go: G('#ai') });
-  var aTools = N('AI tools he uses', 'Claude Code, Cursor, GitHub Copilot and Codex for coding, Herdr for running tasks in parallel, and Linear, where his skill connects teammates\' agents.', [], { go: G('#ai') });
+  var aTools = N('AI tools he uses', "Claude Code, Cursor and GitHub Copilot for coding, and Linear, where his skill connects teammates' agents.", [], { go: G('#ai') });
   var aDaily = N('His daily AI workflow', 'He uses custom AI skills and AI coding tools across a normal working day.', [aSkills, aParallel, aTools, pLinear], { go: G('#ai') });
   var aLead = N('AI adoption lead role', 'He is one of the AI adoption leads on the project. He guided and monitored a team of 5 developers in using AI tools, and reported progress to the client in weekly meetings.', [], { go: G('#ai') });
-  var aApis = N('AI skills and APIs', 'He integrates the OpenAI and Anthropic APIs, builds RAG with Pinecone for vector search, and streams answers with Server-Sent Events. He also uses Amazon Polly for narration.', [], { kw: 'openai anthropic claude gpt llm rag pinecone', go: G('#skills', 'Show skills') });
+  var aApis = N('AI skills and APIs', 'He integrates the OpenAI and Anthropic APIs and builds RAG. He uses Claude Code, Cursor and GitHub Copilot, and Linear for connecting agents.', [], { kw: 'openai anthropic claude gpt llm rag', go: G('#skills', 'Show skills') });
   var aBuilt = N('AI features he built', 'He worked on three AI features in BIS. Which one?', [pRag, pCourse, pForm], { go: G('#work', 'Show projects') });
 
-  var tWork = N('What he uses at work', 'At work he builds with React.js, ColdFusion, SQL and REST APIs.', [], { kw: 'react coldfusion sql rest api apis', facts: [['Docs and tests', 'Swagger / OpenAPI, Postman'], ['Database tools', 'SQLyog'], ['Cloud', 'AWS S3, Amazon Polly'], ['Source control', 'Git (worktrees), GitHub']], go: G('#skills', 'Show skills') });
-  var tPersonal = N('What he uses in personal projects', 'His own projects use a wider mix of tools.', [], { facts: [['Web', 'Next.js, TanStack Start, React 19, TypeScript'], ['Back end', 'Node.js, PostgreSQL, Supabase, Convex, Cloudflare Workers'], ['Payments', 'Cashfree'], ['Testing', 'Playwright']], go: G('#skills', 'Show skills') });
+  var tWork = N('What he uses at work', 'At work he builds with React.js, ColdFusion, SQL and REST APIs.', [], { kw: 'react coldfusion sql rest api apis', facts: [['Docs and tests', 'Swagger / OpenAPI, Postman'], ['Database tools', 'SQLyog'], ['Cloud', 'AWS S3'], ['Source control', 'Git, GitHub']], go: G('#skills', 'Show skills') });
+  var tPersonal = N('What he uses in personal projects', 'Ardhaz and Vela use these tools.', [], { facts: [['Web', 'React, Next.js, TypeScript, Tailwind CSS'], ['Back end', 'Cloudflare Workers, Supabase (PostgreSQL)'], ['Payments', 'Cashfree'], ['Testing', 'Playwright']], go: G('#skills', 'Show skills') });
   function skill(l, t) { return N(l, t[0], [], { facts: [['Skills', t[1]]], go: G('#skills', 'Show skills') }); }
-  var tAll = N('Full skill list', 'His resume groups skills into six areas. Which one?', [
-    skill('Languages', ['Five languages.', 'JavaScript (ES6+), TypeScript, SQL, CFML, Bash']),
-    skill('Frontend', ['Responsive web interfaces.', 'React.js, Next.js, TanStack Start, Vite, HTML5, CSS3, Tailwind CSS, Responsive Design, SEO']),
-    skill('Backend and APIs', ['Servers, data, payments and API docs.', 'ColdFusion, Node.js, REST APIs, Swagger / OpenAPI, PostgreSQL, Supabase, Convex, Cashfree payments']),
-    skill('Cloud and DevOps', ['Delivery and cloud tools.', 'Git (worktrees), GitHub, GitHub Actions, Cloudflare, Cloudflare Workers, AWS S3, Amazon Polly']),
-    skill('AI integration', ['Building AI into apps.', 'OpenAI API, Anthropic API, RAG, Pinecone, Server-Sent Events']),
-    skill('Tools', ['Everyday tools.', 'Postman, SQLyog, Playwright, Linear, Herdr, Claude Code, Cursor, GitHub Copilot, Codex'])
+  var tAll = N('Full skill list', 'His resume groups skills into five areas. Which one?', [
+    skill('Languages', ['Six languages.', 'JavaScript (ES6+), TypeScript, SQL, CFML, HTML5, CSS3']),
+    skill('Frontend', ['Responsive web interfaces.', 'React.js, Next.js, Tailwind CSS, Responsive Design, SEO']),
+    skill('Backend and Database', ['Servers, data and API docs.', 'ColdFusion, REST APIs, Swagger / OpenAPI, PostgreSQL, Supabase']),
+    skill('Cloud and Tools', ['Delivery, cloud and testing tools.', 'Cloudflare, AWS S3, Git, GitHub, GitHub Actions (CI/CD), Postman, SQLyog, Playwright']),
+    skill('AI', ['AI APIs and coding tools.', 'OpenAI and Anthropic APIs, RAG, Claude Code, Cursor, GitHub Copilot, Linear'])
   ], { go: G('#skills', 'Show skills') });
 
   var eBis = N('What does he work on?', 'He works on BIS, an enterprise application for a Canadian client, with a 50+ member Agile team.', [], { facts: [['Modules', 'Online course management, equipment management, digital forms, task management'], ['Also', 'The mobile API backend'], ['Stack', 'React.js, ColdFusion, SQL']], go: G('#experience') });
